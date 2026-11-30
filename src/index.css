@@ -1,0 +1,66 @@
+@font-face { font-family: "Thmanyah Sans";
+  src: url("https://cdn.jsdelivr.net/gh/Mohammad-Aljada/hayy-fonts@main/thmanyahsans-Light.otf"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans";
+  src: url("https://cdn.jsdelivr.net/gh/Mohammad-Aljada/hayy-fonts@main/thmanyahsans-Regular.otf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans";
+  src: url("https://cdn.jsdelivr.net/gh/Mohammad-Aljada/hayy-fonts@main/thmanyahsans-Medium.otf"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans";
+  src: url("https://cdn.jsdelivr.net/gh/Mohammad-Aljada/hayy-fonts@main/thmanyahsans-Bold.otf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans";
+  src: url("https://cdn.jsdelivr.net/gh/Mohammad-Aljada/hayy-fonts@main/thmanyahsans-Black.otf"); font-weight: 900; font-display: swap; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Thmanyah Sans", sans-serif;
+    font-feature-settings: "ss01" 1;
+    background: #0A0E1A;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  section[id] { scroll-margin-top: 96px; }
+  ::selection { background: rgba(79, 70, 229, 0.6); color: #fff; }
+  :focus-visible { outline: 2px solid #1BA3E0; outline-offset: 3px; border-radius: 10px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full font-bold transition duration-300 ease-out active:scale-[0.97]; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-6; }
+  .card { @apply rounded-3xl border border-line bg-card; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-300 ease-out active:scale-[0.97] sm:text-base; @apply bg-primary text-white shadow-glow hover:-translate-y-0.5 hover:bg-primary-hover; }
+  .btn-outline { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition duration-300 ease-out active:scale-[0.97] sm:text-base; @apply border border-white/15 bg-white/[0.03] text-white hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.07]; }
+}
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Hand-drawn underline */
+.draw-line path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.2s .4s cubic-bezier(.6,.1,.2,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Infinite marquee (track is LTR, two identical halves) */
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.marquee-left { animation: marquee-left 45s linear infinite; }
+.marquee-right { animation: marquee-right 45s linear infinite; }
+
+@keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.animate-modal { animation: modal-in .35s cubic-bezier(.2,.7,.2,1); }
+.animate-fade { animation: fade-in .25s ease-out; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-left, .marquee-right { animation-duration: 160s; }
+  .draw-line path { animation: none; stroke-dashoffset: 0; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
