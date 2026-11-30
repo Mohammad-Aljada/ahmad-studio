@@ -33,6 +33,7 @@ export const hero = {
   badge: "أحمد · مصمم هويات بصرية",
   titleLine1: "هوية بصرية بتحكي",
   titleLine2: "قصة وروح مشروعك",
+  titleHighlight: "قصة وروح",
   description:
     "بصمم هويات وشعارات للمشاريع الناشئة، بتحكي قصة مشروعك وبتخلي الناس تتذكره من أول نظرة.",
   primaryCta: "ابدأ مشروعك",
@@ -55,6 +56,7 @@ export const brandLogos: BrandLogo[] = [
 export const about = {
   badge: "نبذة عني",
   title: "مصمم بفهم شغلك قبل ما يرسم",
+  highlight: "شغلك",
   text: "أنا أحمد، بشتغل مع المقاهي والمتاجر والعيادات اللي بتبلّش من جديد أو بدها تجدد حضورها. بنمشي مع بعض خطوة بخطوة: بنفهم، بنجرب، وبنسلّم.",
   imageAlt: "صورة أحمد، مصمم الهويات البصرية",
 };
@@ -79,7 +81,7 @@ export type Service = {
   featured?: boolean;
 };
 
-export const servicesSection = { badge: "الخدمات", title: "شو بقدر أعملك" };
+export const servicesSection = { badge: "الخدمات", title: "شو بقدر أعملك", highlight: "أعملك" };
 
 export const services: Service[] = [
   {
@@ -145,7 +147,7 @@ export type Work = {
   images: { src: string; alt: string }[];
 };
 
-export const worksSection = { badge: "الأعمال", title: "مشاريع اشتغلت عليها" };
+export const worksSection = { badge: "الأعمال", title: "مشاريع اشتغلت عليها", highlight: "مشاريع" };
 
 const img = (file: string, alt: string) => ({ src: `works/${file}.jpg`, alt });
 
@@ -272,7 +274,7 @@ export const works: Work[] = [
   },
 ];
 
-export const processSection = { badge: "آلية العمل", title: "كيف بنشتغل مع بعض" };
+export const processSection = { badge: "آلية العمل", title: "كيف بنشتغل مع بعض", highlight: "بنشتغل" };
 
 export const processSteps = [
   {
@@ -293,7 +295,7 @@ export const processSteps = [
   },
 ];
 
-export const testimonialsSection = { badge: "آراء العملاء", title: "شو حكوا عملائي" };
+export const testimonialsSection = { badge: "آراء العملاء", title: "شو حكوا عملائي", highlight: "عملائي" };
 
 export const testimonials = [
   {
@@ -330,6 +332,7 @@ export const testimonials = [
 
 export const cta = {
   title: "جاهز نبلّش بهوية مشروعك؟",
+  highlight: "مشروعك",
   text: "سواء بتحتاج هوية جديدة أو تطوير هويتك الحالية، احكيلي عن مشروعك وبنشوف مع بعض شو الخدمة المناسبة إلك.",
   button: "تواصل معي عبر الواتس",
 };

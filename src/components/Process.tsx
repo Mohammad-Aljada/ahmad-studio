@@ -5,7 +5,7 @@ export default function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="relative py-20">
       <div className="container-x">
-        <SectionHeader id="process-title" badge={processSection.badge} title={processSection.title} />
+        <SectionHeader id="process-title" badge={processSection.badge} title={processSection.title} highlight={processSection.highlight} />
         <ol className="relative grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           <div aria-hidden="true" className="absolute inset-x-16 top-[3.25rem] hidden h-px bg-gradient-to-l from-primary/0 via-primary/50 to-primary/0 lg:block" />
           {processSteps.map((s, i) => (

@@ -1,5 +1,5 @@
 import { about, site, stats } from "../data/content";
-import { Badge, Reveal, Underline } from "./ui";
+import { Badge, HighlightedTitle, Reveal } from "./ui";
 
 export default function About() {
   return (
@@ -9,8 +9,8 @@ export default function About() {
         <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
           <Reveal className="order-2 text-center md:order-1 md:text-start">
             <Badge>{about.badge}</Badge>
-            <h2 id="about-title" className="mt-5 text-3xl font-bold leading-tight sm:text-4xl md:text-[2.75rem]">
-              <Underline gap="pb-[0.45em]">{about.title}</Underline>
+            <h2 id="about-title" className="mt-5 text-3xl font-bold leading-[1.45] sm:text-4xl md:text-[2.75rem]">
+              <HighlightedTitle text={about.title} highlight={about.highlight} />
             </h2>
             <p className="mt-5 text-base leading-8 text-muted sm:text-lg">{about.text}</p>
           </Reveal>

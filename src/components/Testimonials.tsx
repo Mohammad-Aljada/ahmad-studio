@@ -21,7 +21,7 @@ export default function Testimonials() {
     <section id="testimonials" aria-labelledby="testimonials-title" className="relative overflow-hidden py-20">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.07] blur-[130px]" />
       <div className="container-x relative">
-        <SectionHeader id="testimonials-title" badge={testimonialsSection.badge} title={testimonialsSection.title} />
+        <SectionHeader id="testimonials-title" badge={testimonialsSection.badge} title={testimonialsSection.title} highlight={testimonialsSection.highlight} />
 
         <Reveal>
           <div

@@ -33,7 +33,7 @@ export default function Works() {
     <section id="works" aria-labelledby="works-title" className="relative py-20">
       <div aria-hidden="true" className="pointer-events-none absolute right-0 top-1/3 h-96 w-96 rounded-full bg-primary/15 blur-[140px]" />
       <div className="container-x relative">
-        <SectionHeader id="works-title" badge={worksSection.badge} title={worksSection.title} />
+        <SectionHeader id="works-title" badge={worksSection.badge} title={worksSection.title} highlight={worksSection.highlight} />
 
         <Reveal className="mb-8 flex justify-center">
           <div role="tablist" aria-label="فلترة الأعمال" className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-card p-1.5">

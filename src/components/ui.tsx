@@ -51,22 +51,35 @@ export function Badge({ children, tone = "primary" }: { children: ReactNode; ton
 }
 
 /** كلمة أو عنوان تحته الخط السماوي المرسوم باليد، قريب من الحروف */
-// gap: المسافة بين الحروف والخط. عناوين فيها ياء نازلة (عملائي، عليها) بدها مسافة أكبر
-export function Underline({ children, gap = "pb-[0.3em]" }: { children: ReactNode; gap?: string }) {
+// gap: بُعد الخط عن الحروف. الخط ما بياخذ مكان بالسطر، فتباعد الأسطر ما بيتغيّر
+export function Underline({ children, gap = "top-[112%]" }: { children: ReactNode; gap?: string }) {
   return (
-    <span className={`relative inline-block ${gap}`}>
+    <span className="relative inline-block">
       {children}
-      <Scribble className="absolute bottom-0 left-0 h-[0.2em] w-full" />
+      <Scribble className={`pointer-events-none absolute left-0 h-[0.2em] w-full ${gap}`} />
     </span>
   );
 }
 
-export function SectionHeader({ badge, title, id }: { badge: string; title: string; id?: string }) {
+/** العنوان مع خط تحت كلمة وحدة منه بس (highlight) */
+export function HighlightedTitle({ text, highlight, gap = "top-[112%]" }: { text: string; highlight: string; gap?: string }) {
+  const i = text.indexOf(highlight);
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <Underline gap={gap}>{highlight}</Underline>
+      {text.slice(i + highlight.length)}
+    </>
+  );
+}
+
+export function SectionHeader({ badge, title, highlight, id }: { badge: string; title: string; highlight: string; id?: string }) {
   return (
     <Reveal className="mb-10 flex flex-col items-center gap-4 text-center sm:mb-14">
       <Badge>{badge}</Badge>
-      <h2 id={id} className="text-3xl font-bold leading-tight sm:text-4xl md:text-[2.75rem]">
-        <Underline gap="pb-[0.45em]">{title}</Underline>
+      <h2 id={id} className="text-3xl font-bold leading-[1.45] sm:text-4xl md:text-[2.75rem]">
+        <HighlightedTitle text={title} highlight={highlight} />
       </h2>
     </Reveal>
   );

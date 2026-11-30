@@ -9,7 +9,7 @@ export default function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="relative py-20">
       <div className="container-x">
-        <SectionHeader id="services-title" badge={servicesSection.badge} title={servicesSection.title} />
+        <SectionHeader id="services-title" badge={servicesSection.badge} title={servicesSection.title} highlight={servicesSection.highlight} />
         <div className="grid gap-5 md:grid-cols-3 md:gap-6">
           {services.map((s, i) => {
             const Icon = icons[s.icon];
