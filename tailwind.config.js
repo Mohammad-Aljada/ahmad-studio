@@ -3,6 +3,8 @@ export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      // لابتوب بشاشة قصيرة (أو تكبير 125%): بنضغط الهيرو لحتى تبين الأعمال من تحت
+      screens: { short: { raw: "(min-width: 768px) and (max-height: 820px)" } },
       colors: {
         bg: "#0A0E1A",
         card: "#151A30",
