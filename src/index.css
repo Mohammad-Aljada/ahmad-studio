@@ -43,6 +43,8 @@
 /* Hand-drawn underline */
 .draw-line path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.2s .4s cubic-bezier(.6,.1,.2,1) forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+.reveal .draw-line path { animation: none; }
+.reveal.is-visible .draw-line path { animation: draw 1.2s .3s cubic-bezier(.6,.1,.2,1) forwards; }
 
 /* Infinite marquee (track is LTR, two identical halves) */
 @keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -62,6 +64,6 @@
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-left, .marquee-right { animation-duration: 160s; }
-  .draw-line path { animation: none; stroke-dashoffset: 0; }
+  .draw-line path, .reveal.is-visible .draw-line path { animation: none; stroke-dashoffset: 0; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }

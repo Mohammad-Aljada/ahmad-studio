@@ -1,5 +1,5 @@
 import { about, site, stats } from "../data/content";
-import { Badge, Reveal } from "./ui";
+import { Badge, Reveal, Underline } from "./ui";
 
 export default function About() {
   return (
@@ -10,7 +10,7 @@ export default function About() {
           <Reveal className="order-2 text-center md:order-1 md:text-start">
             <Badge>{about.badge}</Badge>
             <h2 id="about-title" className="mt-5 text-3xl font-bold leading-tight sm:text-4xl md:text-[2.75rem]">
-              {about.title}
+              <Underline gap="pb-[0.45em]">{about.title}</Underline>
             </h2>
             <p className="mt-5 text-base leading-8 text-muted sm:text-lg">{about.text}</p>
           </Reveal>

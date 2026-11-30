@@ -1,5 +1,5 @@
 import { cta, messages, waLink } from "../data/content";
-import { Reveal } from "./ui";
+import { Reveal, Underline } from "./ui";
 import { WhatsAppIcon } from "./icons";
 
 export default function CTA() {
@@ -16,7 +16,7 @@ export default function CTA() {
               style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.9) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
             />
             <h2 id="cta-title" className="relative text-3xl font-black leading-tight sm:text-4xl md:text-5xl">
-              {cta.title}
+              <Underline gap="pb-[0.45em]">{cta.title}</Underline>
             </h2>
             <p className="relative mx-auto mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">{cta.text}</p>
             <a

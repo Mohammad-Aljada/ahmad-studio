@@ -44,8 +44,8 @@ export function LinkedInIcon(p: P) {
 /** خط مرسوم باليد تحت الكلمة */
 export function Scribble({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 320 24" preserveAspectRatio="none" className={`draw-line ${className}`} aria-hidden="true">
-      <path d="M4 16 C 60 6, 120 4, 180 9 S 280 18, 316 8" fill="none" stroke="#4F46E5" strokeWidth="6" strokeLinecap="round" />
+    <svg viewBox="0 0 320 24" preserveAspectRatio="none" className={`draw-line text-sky-brand ${className}`} aria-hidden="true">
+      <path d="M4 16 C 60 6, 120 4, 180 9 S 280 18, 316 8" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
     </svg>
   );
 }

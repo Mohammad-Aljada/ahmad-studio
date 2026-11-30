@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
+import { Scribble } from "./icons";
 
 export function Reveal({
   children,
@@ -49,12 +50,23 @@ export function Badge({ children, tone = "primary" }: { children: ReactNode; ton
   );
 }
 
+/** كلمة أو عنوان تحته الخط السماوي المرسوم باليد، قريب من الحروف */
+// gap: المسافة بين الحروف والخط. عناوين فيها ياء نازلة (عملائي، عليها) بدها مسافة أكبر
+export function Underline({ children, gap = "pb-[0.3em]" }: { children: ReactNode; gap?: string }) {
+  return (
+    <span className={`relative inline-block ${gap}`}>
+      {children}
+      <Scribble className="absolute bottom-0 left-0 h-[0.2em] w-full" />
+    </span>
+  );
+}
+
 export function SectionHeader({ badge, title, id }: { badge: string; title: string; id?: string }) {
   return (
     <Reveal className="mb-10 flex flex-col items-center gap-4 text-center sm:mb-14">
       <Badge>{badge}</Badge>
       <h2 id={id} className="text-3xl font-bold leading-tight sm:text-4xl md:text-[2.75rem]">
-        {title}
+        <Underline gap="pb-[0.45em]">{title}</Underline>
       </h2>
     </Reveal>
   );
