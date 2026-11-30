@@ -3,7 +3,7 @@ import { Reveal, SectionHeader, toArabicDigits } from "./ui";
 
 export default function Process() {
   return (
-    <section id="process" aria-labelledby="process-title" className="relative py-20 sm:py-28">
+    <section id="process" aria-labelledby="process-title" className="relative py-20">
       <div className="container-x">
         <SectionHeader id="process-title" badge={processSection.badge} title={processSection.title} />
         <ol className="relative grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">

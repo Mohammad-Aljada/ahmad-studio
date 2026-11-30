@@ -30,7 +30,7 @@ export default function Works() {
   };
 
   return (
-    <section id="works" aria-labelledby="works-title" className="relative py-20 sm:py-28">
+    <section id="works" aria-labelledby="works-title" className="relative py-20">
       <div aria-hidden="true" className="pointer-events-none absolute right-0 top-1/3 h-96 w-96 rounded-full bg-primary/15 blur-[140px]" />
       <div className="container-x relative">
         <SectionHeader id="works-title" badge={worksSection.badge} title={worksSection.title} />

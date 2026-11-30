@@ -62,10 +62,10 @@ export default function Navbar() {
   return (
     <>
       {/* ديسكتوب */}
-      <header className="fixed inset-x-0 top-4 z-40 hidden md:block">
+      <header className="container-x fixed inset-x-0 top-4 z-40 hidden md:block">
         <nav
           aria-label="التنقل الرئيسي"
-          className="container-x flex items-center justify-between gap-4 rounded-full border border-line bg-[#0F1428]/75 py-2.5 pe-2.5 ps-3 shadow-card backdrop-blur-xl"
+          className="flex items-center justify-between gap-4 rounded-full border border-line bg-[#0F1428]/75 py-2.5 pe-2.5 ps-3 shadow-card backdrop-blur-xl"
         >
           <Brand />
           <ul className="flex items-center gap-1">

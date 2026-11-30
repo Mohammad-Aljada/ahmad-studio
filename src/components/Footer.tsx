@@ -12,7 +12,7 @@ const socialIcons = {
 
 export default function Footer() {
   return (
-    <footer className="mt-8 border-t border-line bg-[#080B15] pb-28 pt-14 md:pb-10">
+    <footer className="border-t border-line bg-[#080B15] pb-28 pt-20 md:pb-20">
       <div className="container-x">
         <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>

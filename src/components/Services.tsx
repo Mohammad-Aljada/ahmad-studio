@@ -7,7 +7,7 @@ const icons: Record<ServiceIcon, typeof PenTool> = { logo: PenTool, refresh: Ref
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="relative py-20 sm:py-28">
+    <section id="services" aria-labelledby="services-title" className="relative py-20">
       <div className="container-x">
         <SectionHeader id="services-title" badge={servicesSection.badge} title={servicesSection.title} />
         <div className="grid gap-5 md:grid-cols-3 md:gap-6">

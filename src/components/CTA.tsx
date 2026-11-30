@@ -4,7 +4,7 @@ import { WhatsAppIcon } from "./icons";
 
 export default function CTA() {
   return (
-    <section aria-labelledby="cta-title" className="py-12 sm:py-20">
+    <section aria-labelledby="cta-title" className="py-20">
       <div className="container-x">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#5B53F0] via-primary to-[#3730A3] px-6 py-14 text-center shadow-[0_40px_100px_-40px_rgba(79,70,229,.9)] sm:px-12 sm:py-20">

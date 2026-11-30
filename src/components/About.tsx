@@ -3,7 +3,7 @@ import { Badge, Reveal } from "./ui";
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-20 sm:py-28">
+    <section id="about" aria-labelledby="about-title" className="relative py-20">
       <div aria-hidden="true" className="pointer-events-none absolute left-0 top-10 h-80 w-80 rounded-full bg-primary/15 blur-[120px]" />
       <div className="container-x relative">
         <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
