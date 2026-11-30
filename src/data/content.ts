@@ -15,7 +15,7 @@ export const waLink = (text: string) =>
 export const site = {
   name: "استديو أحمد",
   designer: "أحمد",
-  avatar: "ahmad.jpg",
+  avatar: "ahmad.webp",
 };
 
 export type SectionId = "home" | "about" | "services" | "works" | "process" | "testimonials";

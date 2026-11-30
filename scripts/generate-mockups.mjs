@@ -1,5 +1,5 @@
-// Generates mockup images for every work (public/works/*.jpg), the brand marks
-// used in the logo marquee (public/brands/*.svg), and Ahmad's portrait.
+// Generates mockup images for every work (public/works/*.jpg) and the brand marks
+// used in the logo marquee (public/brands/*.svg). Ahmad's photo (public/ahmad.webp) is a real photo, not generated.
 // Scenes are drawn as SVG and rasterised with the pre-installed Playwright Chromium
 // so the Arabic wordmarks render in Thmanyah Sans.
 // Run: npm run gen:images  (fonts are read from scripts/.fonts/*.otf)
@@ -391,45 +391,6 @@ const scenes = {
     box(B.basma, 780, 520, 500, 320, { color: "#127C78", ink: "#fff", depth: 90 })),
 };
 
-// ---------- portrait ----------
-const portrait = () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
-  <defs>
-    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B53F0"/><stop offset="1" stop-color="#3B33C4"/></linearGradient>
-    <radialGradient id="plt" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8B48F"/><stop offset=".55" stop-color="#F0C29F"/><stop offset="1" stop-color="#D49E7A"/></linearGradient>
-    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2d3a"/><stop offset=".5" stop-color="#3a3e4f"/><stop offset="1" stop-color="#22252f"/></linearGradient>
-    <filter id="pb"><feGaussianBlur stdDeviation="20"/></filter>
-  </defs>
-  <rect width="800" height="1000" fill="url(#pbg)"/>
-  <circle cx="400" cy="430" r="300" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
-  <circle cx="400" cy="430" r="380" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2"/>
-  <rect width="800" height="1000" fill="url(#plt)"/>
-  <ellipse cx="420" cy="900" rx="330" ry="80" fill="#000" opacity=".25" filter="url(#pb)"/>
-  <!-- body -->
-  <path d="M110 1000 C120 800 230 720 330 700 L470 700 C570 720 680 800 690 1000 Z" fill="url(#shirt)"/>
-  <path d="M330 700 L400 800 L470 700" fill="#1b1d26"/>
-  <path d="M345 700 L400 780 L455 700 L440 690 L400 745 L360 690 Z" fill="#f2f2f6"/>
-  <!-- neck -->
-  <path d="M345 600 L345 715 Q400 760 455 715 L455 600 Z" fill="#D49E7A"/>
-  <!-- ears -->
-  <ellipse cx="262" cy="450" rx="26" ry="44" fill="#E2AC87"/><ellipse cx="538" cy="450" rx="26" ry="44" fill="#D49E7A"/>
-  <!-- head -->
-  <path d="M270 400 C270 280 330 230 400 230 C470 230 530 280 530 400 L530 470 C530 580 470 650 400 650 C330 650 270 580 270 470 Z" fill="url(#skin)"/>
-  <!-- beard -->
-  <path d="M272 470 C280 560 330 652 400 652 C470 652 520 560 528 470 C515 520 495 545 470 552 C440 560 360 560 330 552 C305 545 285 520 272 470 Z" fill="#2b211c" opacity=".9"/>
-  <path d="M360 560 Q400 590 440 560 Q400 575 360 560 Z" fill="#c9786a"/>
-  <path d="M352 540 Q400 520 448 540 Q400 552 352 540 Z" fill="#2b211c"/>
-  <!-- hair -->
-  <path d="M262 420 C240 300 290 205 400 200 C520 196 570 290 540 420 C530 360 515 320 480 300 C430 320 350 320 300 300 C280 330 270 370 262 420 Z" fill="#231a16"/>
-  <path d="M300 300 C340 250 440 240 500 290" fill="none" stroke="#3a2c25" stroke-width="10" stroke-linecap="round"/>
-  <!-- brows / eyes / nose -->
-  <path d="M315 395 Q345 380 375 392" stroke="#231a16" stroke-width="11" fill="none" stroke-linecap="round"/>
-  <path d="M425 392 Q455 380 485 395" stroke="#231a16" stroke-width="11" fill="none" stroke-linecap="round"/>
-  <ellipse cx="346" cy="430" rx="13" ry="10" fill="#231a16"/><ellipse cx="454" cy="430" rx="13" ry="10" fill="#231a16"/>
-  <circle cx="350" cy="426" r="3.5" fill="#fff"/><circle cx="458" cy="426" r="3.5" fill="#fff"/>
-  <path d="M400 440 Q390 490 384 500 Q400 510 416 500" stroke="#b9805f" stroke-width="6" fill="none" stroke-linecap="round"/>
-</svg>`;
-
 // ---------- render ----------
 async function main() {
   const fontDir = join(here, ".fonts");
@@ -462,8 +423,6 @@ async function main() {
     await shoot(fn(), W, H, join(root, "public/works", `${name}.jpg`));
     console.log("✓", name);
   }
-  await shoot(portrait(), 800, 1000, join(root, "public", "ahmad.jpg"));
-  console.log("✓ portrait");
   await browser.close();
 }
 
