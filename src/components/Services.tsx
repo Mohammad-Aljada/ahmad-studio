@@ -19,7 +19,7 @@ export default function Services() {
                 <article
                   className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition duration-300 hover:-translate-y-1.5 sm:p-7 ${
                     f
-                      ? "border-sky-brand/60 bg-gradient-to-b from-sky-brand/[0.16] to-card shadow-[0_24px_60px_-28px_rgba(27,163,224,.7)]"
+                      ? "border-sky-brand/60 bg-gradient-to-b from-sky-brand/[0.16] to-card shadow-[0_20px_50px_-32px_rgba(27,163,224,.35)]"
                       : "border-line bg-card hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(79,70,229,.7)]"
                   }`}
                 >
@@ -58,7 +58,9 @@ export default function Services() {
                     ))}
                   </ul>
 
-                  <p className="mt-6 flex items-center gap-2 text-sm text-muted">
+                  <div className="mt-6 h-px bg-white/[0.08]" />
+
+                  <p className="mt-5 flex items-center gap-2 text-sm text-muted">
                     <Clock size={16} aria-hidden="true" />
                     مدة التنفيذ: <span className="font-bold text-white">{s.duration}</span>
                   </p>
@@ -69,8 +71,8 @@ export default function Services() {
                     rel="noopener noreferrer"
                     className={`mt-5 w-full ${
                       f
-                        ? "btn-primary !bg-sky-brand !shadow-[0_10px_30px_-10px_rgba(27,163,224,.8)] hover:!bg-[#2db2ee]"
-                        : "btn-primary"
+                        ? "btn-primary !bg-sky-brand !shadow-none hover:!bg-[#2db2ee]"
+                        : "btn-primary !shadow-none"
                     }`}
                   >
                     <WhatsAppIcon size={18} />
