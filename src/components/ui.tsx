@@ -43,11 +43,9 @@ export function Reveal({
   );
 }
 
-export function Badge({ children, tone = "primary" }: { children: ReactNode; tone?: "primary" | "sky" }) {
-  const dot = tone === "sky" ? "bg-sky-brand" : "bg-primary";
+export function Badge({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur sm:text-sm">
-      <span className={`h-1.5 w-1.5 rounded-full ${dot} shadow-[0_0_10px_2px] shadow-primary/60`} />
+    <span className="inline-flex items-center rounded-full border border-line bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur sm:text-sm">
       {children}
     </span>
   );
@@ -91,3 +89,49 @@ export function SectionHeader({ badge, title, highlight, id }: { badge: string; 
 /** تحويل الأرقام للأرقام العربية المشرقية */
 export const toArabicDigits = (n: number | string) =>
   String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]);
+
+/** رقم بيزيد من 0 لقيمته لما يبين عالشاشة. بيحافظ على الرموز زي "+" و "%" */
+export function CountUp({ value, duration = 1800 }: { value: string; duration?: number }) {
+  const m = value.match(/^(\D*)(\d+)(\D*)$/);
+  const target = m ? parseInt(m[2], 10) : 0;
+  const ref = useRef<HTMLSpanElement>(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !m) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(target);
+      return;
+    }
+    let raf = 0;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const start = performance.now();
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / duration, 1);
+          setN(Math.round(target * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [target, duration]);
+  if (!m) return <>{value}</>;
+  return (
+    <span ref={ref} aria-label={value}>
+      <span aria-hidden="true">
+        {m[1]}
+        {n}
+        {m[3]}
+      </span>
+    </span>
+  );
+}

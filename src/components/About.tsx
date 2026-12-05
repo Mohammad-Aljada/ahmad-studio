@@ -1,5 +1,5 @@
 import { about, site, stats } from "../data/content";
-import { Badge, HighlightedTitle, Reveal } from "./ui";
+import { Badge, CountUp, HighlightedTitle, Reveal } from "./ui";
 
 export default function About() {
   return (
@@ -37,7 +37,7 @@ export default function About() {
             <Reveal as="li" key={s.label} delay={i * 80}>
               <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-primary to-[#3B33C4] px-4 py-6 text-center transition-transform duration-300 hover:-translate-y-1 sm:py-7">
                 <div aria-hidden="true" className="absolute -left-6 -top-6 h-24 w-24 rounded-full bg-white/10 blur-xl" />
-                <p className="relative text-3xl font-black sm:text-4xl" dir="ltr">{s.value}</p>
+                <p className="relative text-3xl font-black tabular-nums sm:text-4xl" dir="ltr"><CountUp value={s.value} /></p>
                 <p className="relative mt-1.5 text-sm text-white/80">{s.label}</p>
               </div>
             </Reveal>
