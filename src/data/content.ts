@@ -29,7 +29,7 @@ export const navLinks: { id: SectionId; label: string }[] = [
   { id: "testimonials", label: "الآراء" },
 ];
 
-// أدوات أدوبي (بألوان أيقوناتها): بتطفي حوالين العنوان بالهيرو وحوالين الصورة بنبذة عني
+// أدوات أدوبي (بألوان أيقوناتها): بتطفي حوالين الصورة بنبذة عني
 export const tools = [
   { name: "Adobe Illustrator", short: "Ai", bg: "#330000", fg: "#FF9A00" },
   { name: "Adobe Photoshop", short: "Ps", bg: "#001E36", fg: "#31A8FF" },
