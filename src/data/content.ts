@@ -34,6 +34,11 @@ export const hero = {
   titleLine1: "هوية بصرية بتحكي",
   titleLine2: "قصة وروح مشروعك",
   titleHighlight: "قصة وروح",
+  // أدوات أدوبي اللي بتطفي حوالين العنوان (بألوان أيقوناتها)
+  tools: [
+    { name: "Adobe Illustrator", short: "Ai", bg: "#330000", fg: "#FF9A00" },
+    { name: "Adobe Photoshop", short: "Ps", bg: "#001E36", fg: "#31A8FF" },
+  ],
   description:
     "بصمم هويات وشعارات للمشاريع الناشئة، بتحكي قصة مشروعك وبتخلي الناس تتذكره من أول نظرة.",
   primaryCta: "ابدأ مشروعك",
