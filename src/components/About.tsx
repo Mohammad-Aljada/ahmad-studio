@@ -31,12 +31,12 @@ export default function About() {
               {/* أدوات أدوبي بتطفي على زوايا الصورة */}
               <div className="absolute -left-3 top-10 sm:-left-8" aria-hidden="true">
                 <div className="float" style={fl(-10, 0)}>
-                  <ToolTile tool={tools[0]} className="h-16 w-16 text-[1.6rem] sm:h-20 sm:w-20 sm:text-3xl" />
+                  <ToolTile tool={tools[0]} className="h-12 w-12 text-xl sm:h-16 sm:w-16 sm:text-[1.6rem]" />
                 </div>
               </div>
               <div className="absolute -right-3 bottom-16 sm:-right-8" aria-hidden="true">
                 <div className="float" style={fl(12, 1.6)}>
-                  <ToolTile tool={tools[1]} className="h-14 w-14 text-2xl sm:h-[4.5rem] sm:w-[4.5rem] sm:text-[1.8rem]" />
+                  <ToolTile tool={tools[1]} className="h-11 w-11 text-lg sm:h-14 sm:w-14 sm:text-2xl" />
                 </div>
               </div>
               <p className="sr-only">{`بشتغل على ${tools.map((t) => t.name).join(" و ")}`}</p>

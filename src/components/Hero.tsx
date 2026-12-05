@@ -26,12 +26,12 @@ export default function Hero() {
         <div aria-hidden="true" className="pointer-events-none">
           <div className="hero-in absolute -top-[4.5rem] left-0 md:-left-20 md:top-0 lg:-left-36" style={d(850)}>
             <div className="float" style={fl(10, 1.2)}>
-              <ToolTile tool={tools[0]} className="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl lg:h-[4.5rem] lg:w-[4.5rem] lg:text-3xl" />
+              <ToolTile tool={tools[0]} className="h-9 w-9 text-base md:h-12 md:w-12 md:text-xl lg:h-14 lg:w-14 lg:text-2xl" />
             </div>
           </div>
           <div className="hero-in absolute -top-[4.25rem] right-0 md:-right-16 md:top-8 lg:-right-32" style={d(1000)}>
             <div className="float" style={fl(-12, 2.4)}>
-              <ToolTile tool={tools[1]} className="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl lg:h-16 lg:w-16 lg:text-[1.7rem]" />
+              <ToolTile tool={tools[1]} className="h-9 w-9 text-base md:h-11 md:w-11 md:text-lg lg:h-[3.25rem] lg:w-[3.25rem] lg:text-[1.4rem]" />
             </div>
           </div>
         </div>
