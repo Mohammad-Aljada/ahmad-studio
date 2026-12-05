@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode, type ElementType } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type ElementType } from "react";
 import { Scribble } from "./icons";
+import type { tools } from "../data/content";
 
 export function Reveal({
   children,
@@ -135,3 +136,20 @@ export function CountUp({ value, duration = 1800 }: { value: string; duration?: 
     </span>
   );
 }
+
+/** أيقونة أداة بشكل أيقونات أدوبي: مربع غامق وحروف ملونة */
+export function ToolTile({ tool, className = "" }: { tool: (typeof tools)[number]; className?: string }) {
+  return (
+    <span
+      title={tool.name}
+      dir="ltr"
+      className={`grid place-items-center rounded-[22%] border-2 font-bold leading-none tracking-tight shadow-card ${className}`}
+      style={{ background: tool.bg, color: tool.fg, borderColor: tool.fg, fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif" }}
+    >
+      {tool.short}
+    </span>
+  );
+}
+
+/** للعناصر الطافية (كلاس float): الميلان r بالدرجات، وfd تأخير الطفو عشان ما يتحركوا سوا */
+export const fl = (r: number, fd: number) => ({ "--r": `${r}deg`, "--fd": `${fd}s` }) as CSSProperties;
