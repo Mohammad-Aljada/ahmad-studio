@@ -12,16 +12,6 @@ export default function Hero() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-primary/25 blur-[120px]" />
         <div className="absolute right-[-10%] top-40 h-72 w-72 rounded-full bg-sky-brand/10 blur-[100px]" />
-        <div
-          className="absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-            maskImage: "radial-gradient(ellipse at 50% 20%, black 20%, transparent 70%)",
-            WebkitMaskImage: "radial-gradient(ellipse at 50% 20%, black 20%, transparent 70%)",
-          }}
-        />
       </div>
 
       <div className="container-x relative flex flex-col items-center text-center">

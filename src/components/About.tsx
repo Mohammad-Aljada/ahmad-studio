@@ -7,7 +7,7 @@ export default function About() {
       <div aria-hidden="true" className="pointer-events-none absolute left-0 top-10 h-80 w-80 rounded-full bg-primary/15 blur-[120px]" />
       <div className="container-x relative">
         <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
-          <Reveal className="order-2 text-center md:order-1 md:text-start">
+          <Reveal from="right" className="order-2 text-center md:order-1 md:text-start">
             <Badge>{about.badge}</Badge>
             <h2 id="about-title" className="mt-5 text-3xl font-bold leading-[1.45] sm:text-4xl md:text-[2.75rem]">
               <HighlightedTitle text={about.title} highlight={about.highlight} />
@@ -15,7 +15,7 @@ export default function About() {
             <p className="mt-5 text-base leading-8 text-muted sm:text-lg">{about.text}</p>
           </Reveal>
 
-          <Reveal delay={120} className="order-1 mx-auto w-full max-w-sm md:order-2">
+          <Reveal from="left" delay={120} className="order-1 mx-auto w-full max-w-sm md:order-2">
             <div className="group relative">
               <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/40 to-sky-brand/20 opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-primary">

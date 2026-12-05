@@ -6,11 +6,14 @@ export function Reveal({
   className = "",
   delay = 0,
   as: Tag = "div",
+  from = "up",
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
   as?: ElementType;
+  /** اتجاه الدخول عند السكرول: من تحت، أو من اليمين، أو من الشمال */
+  from?: "up" | "right" | "left";
 }) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -24,7 +27,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -32,7 +35,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
+      className={`reveal ${from !== "up" ? `reveal-${from}` : ""} ${visible ? "is-visible" : ""} ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
