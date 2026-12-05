@@ -65,6 +65,15 @@
 .animate-modal { animation: modal-in .35s cubic-bezier(.2,.7,.2,1); }
 .animate-fade { animation: fade-in .25s ease-out; }
 
+/* دخول الهيرو عند فتح الصفحة: كل جزء بيطلع لحاله ورا اللي قبله (التأخير من --d) */
+@keyframes hero-in { from { opacity: 0; transform: translate3d(0, 40px, 0); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-in { animation: hero-in 1s cubic-bezier(.2,.7,.2,1) var(--d, 0ms) both; }
+/* الكاروسيل بدون blur: الفلتر بيلغي الـ 3D وهو شغال */
+@keyframes hero-in-plain { from { opacity: 0; transform: translate3d(0, 60px, 0); } to { opacity: 1; transform: none; } }
+.hero-in.hero-in-plain { animation-name: hero-in-plain; animation-duration: 1.2s; }
+/* الخط تحت "قصة وروح" بيترسم بعد ما يطلع السطر الثاني */
+.hero-in .draw-line path { animation-delay: 1.1s; }
+
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
@@ -72,6 +81,7 @@
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-left, .marquee-right { animation-duration: 160s; }
+  .hero-in { animation: none; }
   .draw-line path, .reveal.is-visible .draw-line path { animation: none; stroke-dashoffset: 0; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
