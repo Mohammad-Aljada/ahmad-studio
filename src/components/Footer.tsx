@@ -50,7 +50,7 @@ export default function Footer() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={s.label}
-                      className="grid h-11 w-11 place-items-center rounded-full border border-line bg-card text-white/80 transition duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white"
+                      className="grid h-11 w-11 place-items-center rounded-full border border-line bg-white/[0.03] text-white/80 transition duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white"
                     >
                       <Icon size={18} />
                     </a>

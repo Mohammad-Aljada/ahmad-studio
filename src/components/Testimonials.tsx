@@ -46,8 +46,8 @@ export default function Testimonials() {
                   onClick={() => !isActive && visible && setActive(i)}
                   className={`absolute left-1/2 top-0 flex h-full w-[86%] flex-col rounded-3xl border p-6 transition-all duration-500 ease-[cubic-bezier(.2,.7,.2,1)] sm:w-[440px] sm:p-7 ${
                     isActive
-                      ? "z-10 border-primary/40 bg-gradient-to-b from-[#1D2350] to-card shadow-[0_24px_50px_-34px_rgba(79,70,229,.4)]"
-                      : "z-0 cursor-pointer border-line bg-card"
+                      ? "z-10 border-primary/40 bg-gradient-to-b from-primary/[0.12] to-transparent shadow-[0_24px_50px_-34px_rgba(79,70,229,.4)]"
+                      : "z-0 cursor-pointer border-line bg-white/[0.03]"
                   }`}
                   style={{
                     // RTL: الكرت التالي على الشمال

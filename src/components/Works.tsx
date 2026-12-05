@@ -36,7 +36,7 @@ export default function Works() {
         <SectionHeader id="works-title" badge={worksSection.badge} title={worksSection.title} highlight={worksSection.highlight} />
 
         <Reveal className="mb-8 flex justify-center">
-          <div role="tablist" aria-label="فلترة الأعمال" className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-card p-1.5">
+          <div role="tablist" aria-label="فلترة الأعمال" className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-white/[0.03] p-1.5">
             {workFilters.map((f) => {
               const on = f === filter;
               return (

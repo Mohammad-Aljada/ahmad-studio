@@ -35,8 +35,7 @@ export default function About() {
         <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal as="li" key={s.label} delay={i * 80}>
-              <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-primary to-[#3B33C4] px-4 py-6 text-center transition-transform duration-300 hover:-translate-y-1 sm:py-7">
-                <div aria-hidden="true" className="absolute -left-6 -top-6 h-24 w-24 rounded-full bg-white/10 blur-xl" />
+              <div className="group relative h-full overflow-hidden rounded-3xl border border-primary/40 bg-primary/[0.08] px-4 py-6 text-center transition-transform duration-300 hover:-translate-y-1 sm:py-7">
                 <p className="relative text-3xl font-black tabular-nums sm:text-4xl" dir="ltr"><CountUp value={s.value} /></p>
                 <p className="relative mt-1.5 text-sm text-white/80">{s.label}</p>
               </div>

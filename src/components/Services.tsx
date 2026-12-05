@@ -19,8 +19,8 @@ export default function Services() {
                 <article
                   className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-6 transition duration-300 hover:-translate-y-1.5 sm:p-7 ${
                     f
-                      ? "border-sky-brand/60 bg-gradient-to-b from-sky-brand/[0.16] to-card shadow-[0_20px_50px_-32px_rgba(27,163,224,.35)]"
-                      : "border-line bg-card hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(79,70,229,.7)]"
+                      ? "border-sky-brand/60 bg-gradient-to-b from-sky-brand/[0.12] to-transparent shadow-[0_20px_50px_-32px_rgba(27,163,224,.35)]"
+                      : "border-line bg-white/[0.03] hover:border-primary/40 hover:shadow-[0_24px_60px_-30px_rgba(79,70,229,.7)]"
                   }`}
                 >
                   {f && <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-sky-brand" />}
