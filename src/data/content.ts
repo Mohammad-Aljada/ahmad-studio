@@ -30,7 +30,7 @@ export const navLinks: { id: SectionId; label: string }[] = [
 ];
 
 export const hero = {
-  badge: "أحمد · مصمم هويات بصرية",
+  badge: "مصمم هويات بصرية",
   titleLine1: "هوية بصرية بتحكي",
   titleLine2: "قصة وروح مشروعك",
   titleHighlight: "قصة وروح",
