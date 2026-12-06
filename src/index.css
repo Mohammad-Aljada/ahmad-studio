@@ -81,7 +81,16 @@
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
+/* لمعة التحميل للصور (skeleton) */
+.skel {
+  background: linear-gradient(100deg, rgba(255,255,255,.05) 30%, rgba(255,255,255,.12) 50%, rgba(255,255,255,.05) 70%) #121730;
+  background-size: 250% 100%;
+  animation: skel 1.5s linear infinite;
+}
+@keyframes skel { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee-left, .marquee-right { animation-duration: 160s; }

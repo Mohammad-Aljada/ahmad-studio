@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, UserRound, X } from "lucide-react";
 import type { Work } from "../data/content";
-import { toArabicDigits } from "./ui";
+import { Img, toArabicDigits } from "./ui";
 
 export default function WorkModal({ work, onClose }: { work: Work; onClose: () => void }) {
   const [index, setIndex] = useState(0);
@@ -103,7 +103,7 @@ export default function WorkModal({ work, onClose }: { work: Work; onClose: () =
             style={{ transform: `translateX(${index * 100}%)` }}
           >
             {work.images.map((im, i) => (
-              <img
+              <Img
                 key={im.src}
                 src={im.src}
                 alt={im.alt}

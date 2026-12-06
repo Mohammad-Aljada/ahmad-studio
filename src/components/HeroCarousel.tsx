@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Img } from "./ui";
 import { heroCarouselImages } from "../data/content";
 import { usePrefersReducedMotion } from "../hooks";
 
@@ -101,7 +102,7 @@ export default function HeroCarousel() {
                 backfaceVisibility: "hidden",
               }}
             >
-              <img src={src} alt="" draggable={false} className="h-full w-full object-cover" loading="eager" />
+              <Img src={src} alt="" draggable={false} className="h-full w-full object-cover" loading="eager" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
             </div>
           ))}

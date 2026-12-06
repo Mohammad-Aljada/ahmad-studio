@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type ElementType } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode, type ElementType } from "react";
 import { Scribble } from "./icons";
 import type { tools } from "../data/content";
 
@@ -153,3 +153,28 @@ export function ToolTile({ tool, className = "" }: { tool: (typeof tools)[number
 
 /** للعناصر الطافية (كلاس float): الميلان r بالدرجات، وfd تأخير الطفو عشان ما يتحركوا سوا */
 export const fl = (r: number, fd: number) => ({ "--r": `${r}deg`, "--fd": `${fd}s` }) as CSSProperties;
+
+/** صورة بتبين مكانها لمعة (skeleton) لحد ما تحمّل، مفيدة لما النت ضعيف */
+export function Img({ className = "", onLoad, onError, ...props }: ComponentProps<"img">) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [done, setDone] = useState(false);
+  // إذا الصورة محمّلة من قبل (من الكاش) ما في داعي للّمعة
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth > 0) setDone(true);
+  }, []);
+  return (
+    <img
+      ref={ref}
+      {...props}
+      onLoad={(e) => {
+        setDone(true);
+        onLoad?.(e);
+      }}
+      onError={(e) => {
+        setDone(true);
+        onError?.(e);
+      }}
+      className={`${className} ${done ? "" : "skel"}`}
+    />
+  );
+}

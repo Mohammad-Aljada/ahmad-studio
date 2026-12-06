@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { workFilters, works, worksSection, type Work } from "../data/content";
-import { Reveal, SectionHeader } from "./ui";
+import { Img, Reveal, SectionHeader } from "./ui";
 import WorkModal from "./WorkModal";
 
 const PER_PAGE = 4;
@@ -69,7 +69,7 @@ export default function Works() {
                 aria-label={`افتح تفاصيل مشروع ${w.title}`}
                 className="group relative block h-72 w-full overflow-hidden rounded-3xl border border-line bg-card text-start sm:h-80 lg:h-[22rem]"
               >
-                <img
+                <Img
                   src={w.images[0].src}
                   alt={w.images[0].alt}
                   loading="lazy"

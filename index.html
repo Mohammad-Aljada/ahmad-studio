@@ -7,9 +7,50 @@
     <meta name="description" content="استديو أحمد — بصمم هويات وشعارات للمشاريع الناشئة، بتحكي قصة مشروعك وبتخلي الناس تتذكره من أول نظرة." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>استديو أحمد | هوية بصرية بتحكي قصة مشروعك</title>
+    <!-- هيكل التحميل: بيبين لحد ما يحمّل الموقع، وReact بيشيله أول ما يشتغل -->
+    <style>
+      html{background:#0A0E1A}
+      .sk{min-height:100vh;overflow:hidden;padding:0 20px;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:100px 100px;background-position:center top}
+      .sk b{display:block;border-radius:999px;background:linear-gradient(100deg,rgba(255,255,255,.05) 30%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.05) 70%) #121730;background-size:250% 100%;animation:sk 1.5s linear infinite}
+      @keyframes sk{from{background-position:120% 0}to{background-position:-120% 0}}
+      .sk-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:999px}
+      .sk-brand{display:flex;align-items:center;gap:10px}
+      .sk-links{display:none;gap:22px}
+      .sk-cta{display:none}
+      .sk-hero{display:flex;flex-direction:column;align-items:center;padding-top:72px}
+      .sk-row{display:flex;gap:12px;width:100%;max-width:400px;margin-top:24px}
+      .sk-row b{flex:1;height:52px}
+      .sk-cards{display:flex;justify-content:center;gap:14px;margin-top:40px}
+      .sk-cards b{flex:none;width:112px;height:150px;border-radius:18px}
+      .sk-cards b:nth-child(1),.sk-cards b:nth-child(5){transform:scale(.85);opacity:.6}
+      @media (min-width:640px){.sk-hero{padding-top:88px}.sk-cards b{width:140px;height:188px}}
+      @media (min-width:768px){.sk-links,.sk-cta{display:flex}.sk-menu{display:none!important}.sk-nav{margin-top:16px}}
+      @media (min-width:1024px){.sk{padding:0 80px}.sk-cards b{width:186px;height:250px}}
+      @media (prefers-reduced-motion:reduce){.sk b{animation:none}}
+      .sk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="sk">
+        <p class="sk-sr" role="status">جاري تحميل الموقع…</p>
+        <div class="sk-nav" aria-hidden="true">
+          <div class="sk-brand"><b style="width:40px;height:40px"></b><b style="width:90px;height:14px"></b></div>
+          <div class="sk-links"><b style="width:52px;height:12px"></b><b style="width:40px;height:12px"></b><b style="width:56px;height:12px"></b><b style="width:48px;height:12px"></b><b style="width:56px;height:12px"></b><b style="width:44px;height:12px"></b></div>
+          <b class="sk-cta" style="width:130px;height:40px"></b>
+          <b class="sk-menu" style="width:40px;height:40px"></b>
+        </div>
+        <div class="sk-hero" aria-hidden="true">
+          <b style="width:140px;height:32px"></b>
+          <b style="width:min(82%,560px);height:44px;margin-top:28px;border-radius:14px"></b>
+          <b style="width:min(66%,440px);height:44px;margin-top:16px;border-radius:14px"></b>
+          <b style="width:min(88%,520px);height:12px;margin-top:28px"></b>
+          <b style="width:min(70%,400px);height:12px;margin-top:12px"></b>
+          <div class="sk-row"><b></b><b></b></div>
+        </div>
+        <div class="sk-cards" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 import { about, site, stats } from "../data/content";
-import { Badge, CountUp, HighlightedTitle, Reveal } from "./ui";
+import { Badge, CountUp, HighlightedTitle, Img, Reveal } from "./ui";
 
 export default function About() {
   return (
@@ -19,7 +19,7 @@ export default function About() {
             <div className="group relative">
               <div aria-hidden="true" className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/40 to-sky-brand/20 opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
               <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-primary">
-                <img
+                <Img
                   src={site.avatar}
                   alt={about.imageAlt}
                   width={800}

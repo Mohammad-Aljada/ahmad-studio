@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Img } from "./ui";
 import { Menu, X } from "lucide-react";
 import { navLinks, site, waLink, messages, hero, type SectionId } from "../data/content";
 import { scrollToSection, useActiveSection } from "../hooks";
@@ -16,7 +17,7 @@ function Brand() {
       }}
       className="flex shrink-0 items-center gap-2.5"
     >
-      <img
+      <Img
         src={site.avatar}
         alt=""
         width={40}
