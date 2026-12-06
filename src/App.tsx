@@ -9,6 +9,7 @@ import Testimonials from "./components/Testimonials";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
+import AssistantChat from "./components/AssistantChat";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFloat />
+      <AssistantChat />
     </>
   );
 }

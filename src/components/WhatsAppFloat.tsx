@@ -62,7 +62,7 @@ export default function WhatsAppFloat() {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-5 py-3 text-base font-bold text-[#0A0E1A] shadow-[0_14px_32px_-14px_rgba(0,0,0,.7)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2fe076] active:scale-[0.97]"
+        className="inline-flex items-center gap-2.5 rounded-full bg-primary px-5 py-3 text-base font-bold text-white shadow-[0_14px_32px_-14px_rgba(0,0,0,.7)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#5b53f0] active:scale-[0.97]"
       >
         <WhatsAppIcon size={22} />
         {whatsappFloat.label}
