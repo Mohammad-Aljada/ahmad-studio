@@ -173,13 +173,13 @@ export default function Testimonials() {
 
       {/* العنوان على اليمين، والأسهم والعدّاد على الشمال */}
       <Reveal className="container-x relative mb-10 flex flex-col gap-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex flex-col items-start gap-4">
+        <div className="flex flex-col items-center gap-4 text-center sm:items-start sm:text-start">
           <Badge>{testimonialsSection.badge}</Badge>
           <h2 id="testimonials-title" className="text-3xl font-bold leading-[1.45] sm:text-4xl md:text-[2.75rem]">
             <HighlightedTitle text={testimonialsSection.title} highlight={testimonialsSection.highlight} />
           </h2>
         </div>
-        <div dir="ltr" className="flex items-center gap-4 self-end sm:self-auto">
+        <div dir="ltr" className="flex items-center gap-4 self-center sm:self-auto">
           <button type="button" onClick={() => nudgeRef.current(1)} aria-label="الرأي التالي" className={arrowBtn}>
             <ArrowLeft size={20} aria-hidden="true" />
           </button>
