@@ -41,7 +41,7 @@ export default function WhatsAppFloat() {
         role="status"
       >
         <div className="flex items-center gap-3 rounded-3xl bg-white py-3.5 pe-3 ps-5 text-[#0A0E1A] shadow-[0_18px_40px_-16px_rgba(0,0,0,.6)]">
-          <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={bubble ? 0 : -1} className="text-[15px] font-medium leading-6 sm:text-base">
+          <a href={href} target="_blank" rel="noopener noreferrer" tabIndex={bubble ? 0 : -1} className="text-balance text-[15px] font-medium leading-6 sm:text-base">
             {whatsappFloat.bubble}
           </a>
           <button
