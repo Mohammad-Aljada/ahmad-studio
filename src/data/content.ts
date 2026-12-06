@@ -9,6 +9,13 @@ export const messages = {
   full: "مرحبا أحمد، بدي هوية بصرية كاملة لمشروعي.",
 } as const;
 
+// زر واتساب العائم تحت على الشمال، وفوقه فقاعة بتطلع بعد ثواني
+export const whatsappFloat = {
+  label: "واتساب",
+  bubble: "عندك فكرة وبدك حدا يصممها؟",
+  close: "سكّر الرسالة",
+};
+
 export const waLink = (text: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
@@ -29,7 +36,7 @@ export const navLinks: { id: SectionId; label: string }[] = [
   { id: "testimonials", label: "الآراء" },
 ];
 
-// أدوات أدوبي (بألوان أيقوناتها): بتطفي حوالين الصورة بنبذة عني
+// أدوات أدوبي (بألوان أيقوناتها): بتطفي بالهيرو على الأطراف، بعيد عن المحتوى
 export const tools = [
   { name: "Adobe Illustrator", short: "Ai", bg: "#330000", fg: "#FF9A00" },
   { name: "Adobe Photoshop", short: "Ps", bg: "#001E36", fg: "#31A8FF" },

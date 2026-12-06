@@ -1,4 +1,5 @@
-import { Home, Layers, LayoutGrid, MessageSquareQuote } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { navLinks, site, waLink, messages, hero, type SectionId } from "../data/content";
 import { scrollToSection, useActiveSection } from "../hooks";
 import { WhatsAppIcon } from "./icons";
@@ -35,28 +36,25 @@ export default function Navbar() {
     scrollToSection(id);
   };
 
-  const mobileItems: { id: SectionId; label: string; Icon: typeof Home }[] = [
-    { id: "home", label: "الرئيسية", Icon: Home },
-    { id: "services", label: "الخدمات", Icon: Layers },
-    { id: "works", label: "الأعمال", Icon: LayoutGrid },
-    { id: "testimonials", label: "الآراء", Icon: MessageSquareQuote },
-  ];
-
-  const MobileItem = ({ id, label, Icon }: (typeof mobileItems)[number]) => {
-    const on = active === id;
-    return (
-      <a
-        href={`#${id}`}
-        onClick={go(id)}
-        aria-current={on ? "true" : undefined}
-        className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-full py-2 text-[11px] font-medium transition-colors duration-300 ${
-          on ? "bg-primary text-white shadow-glow" : "text-muted hover:text-white"
-        }`}
-      >
-        <Icon size={19} strokeWidth={2} aria-hidden="true" />
-        <span className="truncate">{label}</span>
-      </a>
-    );
+  // موبايل: قائمة الهامبرغر
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+  const goMobile = (id: SectionId) => (e: React.MouseEvent) => {
+    setOpen(false);
+    go(id)(e);
   };
 
   return (
@@ -95,40 +93,65 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* موبايل: الشعار فوق */}
-      <header className="absolute inset-x-0 top-0 z-40 md:hidden">
-        <div className="container-x flex items-center justify-center py-4">
-          <Brand />
-        </div>
-      </header>
+      {/* موبايل: هيدر ثابت فيه الشعار وزر الهامبرغر */}
+      <header className="container-x fixed inset-x-0 top-3 z-40 md:hidden">
+        <div ref={menuRef} className="relative">
+          <div className="flex items-center justify-between rounded-full border border-line bg-[#0F1428]/80 py-1.5 pe-1.5 ps-2 shadow-card backdrop-blur-xl">
+            <Brand />
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "سكّر القائمة" : "افتح القائمة"}
+              className="grid h-11 w-11 place-items-center rounded-full border border-line text-white transition hover:border-white/30 hover:bg-white/5"
+            >
+              {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+            </button>
+          </div>
 
-      {/* موبايل: ناف بار عائم تحت */}
-      <nav
-        aria-label="التنقل السريع"
-        className="fixed inset-x-3 bottom-3 z-40 md:hidden"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-      >
-        <div className="relative mx-auto flex max-w-md items-center gap-1 rounded-full border border-line bg-[#11162B]/90 p-1.5 shadow-card backdrop-blur-xl">
-          <MobileItem {...mobileItems[0]} />
-          <MobileItem {...mobileItems[1]} />
-          <div className="flex w-[76px] shrink-0 justify-center">
+          <nav
+            id="mobile-menu"
+            aria-label="التنقل الرئيسي"
+            className={`absolute inset-x-0 top-full mt-2 origin-top rounded-3xl border border-line bg-[#0F1428]/95 p-2 shadow-card backdrop-blur-xl transition duration-300 ease-out ${
+              open ? "visible scale-100 opacity-100" : "invisible -translate-y-2 scale-[0.98] opacity-0"
+            }`}
+          >
+            <ul className="flex flex-col">
+              {navLinks.map((l) => {
+                const on = active === l.id;
+                return (
+                  <li key={l.id}>
+                    <a
+                      href={`#${l.id}`}
+                      onClick={goMobile(l.id)}
+                      aria-current={on ? "true" : undefined}
+                      tabIndex={open ? 0 : -1}
+                      className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-medium transition-colors ${
+                        on ? "bg-primary/15 text-white" : "text-muted hover:bg-white/5 hover:text-white"
+                      }`}
+                    >
+                      {l.label}
+                      {on && <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
             <a
               href={waLink(messages.start)}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={hero.primaryCta}
-              className="-mt-9 flex flex-col items-center gap-1"
+              tabIndex={open ? 0 : -1}
+              onClick={() => setOpen(false)}
+              className="btn-primary mt-2 w-full"
             >
-              <span className="grid h-14 w-14 place-items-center rounded-full bg-primary text-white shadow-glow ring-4 ring-bg transition-transform duration-300 active:scale-95">
-                <WhatsAppIcon size={24} />
-              </span>
-              <span className="whitespace-nowrap text-[10.5px] font-bold text-white">{hero.primaryCta}</span>
+              <WhatsAppIcon size={19} />
+              {hero.primaryCta}
             </a>
-          </div>
-          <MobileItem {...mobileItems[2]} />
-          <MobileItem {...mobileItems[3]} />
+          </nav>
         </div>
-      </nav>
+      </header>
     </>
   );
 }

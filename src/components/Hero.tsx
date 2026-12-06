@@ -1,6 +1,6 @@
-import { hero, messages, waLink } from "../data/content";
+import { hero, messages, tools, waLink } from "../data/content";
 import { scrollToSection } from "../hooks";
-import { Badge, HighlightedTitle } from "./ui";
+import { Badge, HighlightedTitle, ToolTile, fl } from "./ui";
 import { WhatsAppIcon } from "./icons";
 import HeroCarousel from "./HeroCarousel";
 import { ArrowLeft } from "lucide-react";
@@ -10,12 +10,27 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function Hero() {
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 short:pt-24">
+    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden pt-24 sm:pt-28 md:pt-28 short:pt-24">
       {/* توهجات */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-primary/25 blur-[120px]" />
         <div className="absolute right-[-10%] top-40 h-72 w-72 rounded-full bg-sky-brand/10 blur-[100px]" />
       </div>
+
+      {/* أدوات أدوبي: على أطراف الهيرو، بعيد عن العنوان والأزرار */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="hero-in absolute left-5 top-[7.25rem] md:left-[4%] md:top-44 lg:left-[7%] lg:top-[11rem]" style={d(850)}>
+          <div className="float" style={fl(10, 1.2)}>
+            <ToolTile tool={tools[0]} className="h-9 w-9 text-base md:h-12 md:w-12 md:text-xl lg:h-14 lg:w-14 lg:text-2xl" />
+          </div>
+        </div>
+        <div className="hero-in absolute right-5 top-[7.25rem] md:right-[4%] md:top-[18rem] lg:right-[7%] lg:top-[19rem]" style={d(1000)}>
+          <div className="float" style={fl(-12, 2.4)}>
+            <ToolTile tool={tools[1]} className="h-9 w-9 text-base md:h-11 md:w-11 md:text-lg lg:h-[3.25rem] lg:w-[3.25rem] lg:text-[1.4rem]" />
+          </div>
+        </div>
+      </div>
+      <p className="sr-only">{`بشتغل على ${tools.map((t) => t.name).join(" و ")}`}</p>
 
       <div className="container-x relative flex flex-col items-center text-center">
         <div className="hero-in" style={d(100)}>

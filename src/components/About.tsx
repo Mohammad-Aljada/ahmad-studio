@@ -1,5 +1,5 @@
-import { about, site, stats, tools } from "../data/content";
-import { Badge, CountUp, HighlightedTitle, Reveal, ToolTile, fl } from "./ui";
+import { about, site, stats } from "../data/content";
+import { Badge, CountUp, HighlightedTitle, Reveal } from "./ui";
 
 export default function About() {
   return (
@@ -28,18 +28,6 @@ export default function About() {
                   className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
-              {/* أدوات أدوبي بتطفي على زوايا الصورة */}
-              <div className="absolute -left-3 top-10 sm:-left-8" aria-hidden="true">
-                <div className="float" style={fl(-10, 0)}>
-                  <ToolTile tool={tools[0]} className="h-12 w-12 text-xl sm:h-16 sm:w-16 sm:text-[1.6rem]" />
-                </div>
-              </div>
-              <div className="absolute -right-3 bottom-16 sm:-right-8" aria-hidden="true">
-                <div className="float" style={fl(12, 1.6)}>
-                  <ToolTile tool={tools[1]} className="h-11 w-11 text-lg sm:h-14 sm:w-14 sm:text-2xl" />
-                </div>
-              </div>
-              <p className="sr-only">{`بشتغل على ${tools.map((t) => t.name).join(" و ")}`}</p>
             </div>
           </Reveal>
         </div>
